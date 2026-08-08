@@ -1542,7 +1542,7 @@ func (proxier *Proxier) syncProxyRules() (retryError error) {
 					Chain: externalTrafficChain,
 					Rule: knftables.Concat(
 						"fib", "saddr", "type", "local",
-						"goto", clusterPolicyChain,
+						"goto", internalPolicyChain,
 					),
 					Comment: ptr.To("short-circuit local traffic"),
 				})
